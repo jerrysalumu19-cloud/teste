@@ -1,0 +1,286 @@
+
+:root {
+            --primary: #1e3a8a;
+            --primary-glow: rgba(37, 99, 235, 0.4);
+            --accent: #2563eb;
+            --bg-glass: rgba(255, 255, 255, 0.94);
+            --text-dark: #0f172a;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 40px 15px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            background-color: #0f172a;
+        }
+
+        /* --- ARRIÈRE-PLAN DYNAMIQUE (BUS SLIDESHOW) --- */
+        .bg-slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1);
+            transition: opacity 2s ease-in-out, transform 8s ease-out;
+        }
+
+        .bg-slide.active {
+            opacity: 0.85;
+            transform: scale(1.08);
+        }
+
+        /* Masque de contraste sombre sur l'arrière-plan */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.75), rgba(30, 58, 138, 0.6));
+            z-index: -1;
+            backdrop-filter: blur(3px);
+        }
+
+        /* --- CONTENEUR DU FORMULAIRE --- */
+        .form-container {
+            background: var(--bg-glass);
+            padding: 35px 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            max-width: 580px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header-title h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-title p {
+            margin: 6px 0 0 0;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* --- STYLES DES CHAMPS ET LUMIÈRE AU FOCUS --- */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+            transition: color 0.3s;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Effet de lumière conviviale au clic/focus */
+        input:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--primary-glow), 0 4px 12px rgba(37, 99, 235, 0.15);
+            transform: translateY(-1px);
+            background-color: #ffffff;
+        }
+
+        .form-group:focus-within label {
+            color: var(--accent);
+        }
+
+        /* --- CARTES MOBILE MONEY --- */
+        .momo-instructions {
+            margin-bottom: 20px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .momo-accounts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .momo-box {
+            padding: 12px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #fff;
+            cursor: pointer;
+            border: 2.5px solid transparent;
+            transition: all 0.25s ease;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .momo-box:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .momo-box.selected { 
+            border-color: #0f172a; 
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.3), 0 8px 16px rgba(0,0,0,0.2); 
+            transform: translateY(-2px);
+        }
+
+        .momo-box.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 4px;
+            right: 6px;
+            font-weight: bold;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            line-height: 16px;
+        }
+
+        .momo-box strong { 
+            display: block; 
+            margin-bottom: 3px; 
+            font-size: 13px; 
+        }
+
+        .mpesa { background: linear-gradient(135deg, #e60000, #b30000); }
+        .airtel { background: linear-gradient(135deg, #d90429, #9b001c); }
+        .orange { background: linear-gradient(135deg, #ff6600, #cc5200); }
+        .afrimoney { background: linear-gradient(135deg, #00853f, #005c2b); }
+
+        /* --- ZONE DE SIGNATURE --- */
+        .signature-container {
+            position: relative;
+        }
+
+        .signature-pad {
+            border: 1.5px dashed var(--border-color);
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: crosshair;
+            width: 100%;
+            touch-action: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .signature-pad:focus-within, .signature-pad:active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .clear-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .clear-btn:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        /* --- BOUTON DE SOUMISSION --- */
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 14px rgba(30, 58, 138, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
